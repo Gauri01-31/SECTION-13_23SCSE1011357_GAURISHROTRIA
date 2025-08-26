@@ -1,0 +1,54 @@
+#Leetcode 
+#Question 23. Valid Parentheses (Easy):
+class Solution:
+    def isValid(self, s):
+        stack = []
+
+        for char in s:
+            if char in "([{":
+                stack.append(char)
+            else :
+                if not stack:
+                    return False
+                top = stack[-1]
+                if(top == '(' and char == ')') or \
+                   (top == '[' and char == ']') or \
+                   (top == '{' and char == '}'):
+                   stack.pop()
+                else :
+                    return False
+        return not stack   
+
+#Question 169.Majority Element(Easy):
+class Solution(object):
+    def majorityElement(self, nums):
+        counts ={}
+        for num in nums:
+            counts[num] = counts.get(num,0) +1
+            if counts[num] > len(nums)//2:
+                return num
+
+#Question 151.Reverse Words in a String(medium):
+class Solution(object):
+    def reverseWords(self, s):
+       words = s.split()
+
+       reversed_words = words[::-1]
+
+       return ' '.join(reversed_words)
+
+#Ouestion 32. Longest Valid Parentheses(Hard):
+class Solution(object):
+    def longestValidParentheses(self, s):
+        stack=[-1]
+        s_len = 0 
+        for i, char in enumerate(s):
+            if char == "(":
+                stack.append(i)
+            else :
+                stack.pop()
+                if not stack :
+                    stack.append(i)
+                else:
+                    s_len = max(s_len, i  - stack[-1])
+        return s_len
